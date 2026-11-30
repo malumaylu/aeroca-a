@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aerOcaña | Agencia de viajes en Ocaña, 23 años creando viajes inolvidables</title>
+  <meta name="description" content="aerOcaña es una agencia de viajes con 23 años de experiencia. Ofertas nacionales e internacionales con salida desde Cúcuta y atención personalizada por WhatsApp.">
+  <meta name="theme-color" content="#213a8f">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="#inicio" class="marca" aria-label="aerOcaña, ir al inicio">
+        <img src="assets/img/logo.png" alt="" width="44" height="44">
+        <span>aerOcaña</span>
+      </a>
+
+      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span class="boton-menu__raya"></span>
+        <span class="boton-menu__raya"></span>
+        <span class="boton-menu__raya"></span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <ul class="menu__lista">
+          <li><a href="#inicio" class="menu__enlace">Inicio</a></li>
+          <li><a href="#ofertas" class="menu__enlace">Ofertas</a></li>
+          <li><a href="#nosotros" class="menu__enlace">Nosotros</a></li>
+          <li><a href="#preguntas" class="menu__enlace">Preguntas</a></li>
+          <li><a href="#contacto" class="menu__enlace">Contacto</a></li>
+        </ul>
+        <button class="boton-tema" id="boton-tema" type="button" aria-pressed="false">
+          <span aria-hidden="true" id="icono-tema">🌙</span>
+          <span id="texto-tema">Modo oscuro</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <div class="contenedor hero__contenido">
+        <div class="hero__texto">
+          <p class="etiqueta">Agencia de viajes · 23 años de experiencia</p>
+          <h1 id="titulo-hero">23 años creando <span class="resalte">viajes inolvidables</span></h1>
+          <p class="hero__descripcion">
+            Viajes internacionales y nacionales con atención personalizada.
+            Descubre las ofertas disponibles, con sus fechas y horarios, y reserva tu próximo destino.
+          </p>
+          <div class="hero__acciones">
+            <a href="#ofertas" class="boton boton--primario">Ver ofertas</a>
+            <a href="#contacto" class="boton boton--borde">Hablar con un asesor</a>
+          </div>
+        </div>
+        <img class="hero__logo" src="assets/img/logo.png" alt="Logotipo de aerOcaña, agencia de viajes, con un avión de papel naranja" width="320" height="320">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__contenido">
+      <p>aerOcaña · Agencia de viajes · 23 años creando viajes inolvidables</p>
+      <p>Atención personalizada · WhatsApp 315 559 3282</p>
+      <p class="pie__nota">Proyecto académico · Universidad Francisco de Paula Santander Ocaña · Ingeniería de Sistemas</p>
+    </div>
+  </footer>
+
+</body>
+</html>
