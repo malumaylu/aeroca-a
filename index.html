@@ -65,6 +65,119 @@
     </section>
 
   </main>
+    <section class="ofertas" id="ofertas" aria-labelledby="titulo-ofertas">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <p class="sobretitulo">Destinos</p>
+          <h2 id="titulo-ofertas">¿A dónde vamos?</h2>
+          <p class="seccion__texto">Todas las salidas parten desde Cúcuta (CUC). Los precios son por persona.</p>
+        </div>
+
+        <div class="herramientas">
+          <div class="buscador">
+            <label for="buscar" class="buscador__etiqueta">Busca un destino</label>
+            <input type="search" id="buscar" name="buscar" placeholder="Ej: Cancún, San Andrés…" autocomplete="off">
+          </div>
+
+          <div class="chips" role="group" aria-label="Filtrar por tipo de viaje">
+            <button type="button" class="chip activo" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-filtro="nacional" aria-pressed="false">Nacionales</button>
+            <button type="button" class="chip" data-filtro="internacional" aria-pressed="false">Internacionales</button>
+          </div>
+        </div>
+
+        <p class="contador" id="contador" aria-live="polite"><strong>Ofertas disponibles</strong> <span id="contador-numero">6 ofertas</span></p>
+
+        <div class="rejilla" id="lista-ofertas"></div>
+        <p class="vacio" id="sin-resultados" hidden>No encontramos ofertas con esa búsqueda. Prueba con otro destino o cambia el filtro.</p>
+        <noscript><p class="vacio">Activa JavaScript para ver las ofertas disponibles.</p></noscript>
+      </div>
+    </section>
+
+    <section class="nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <p class="sobretitulo">Por qué aerOcaña</p>
+          <h2 id="titulo-nosotros">Una agencia que te acompaña en todo el viaje</h2>
+        </div>
+
+        <div class="valores">
+          <article class="valor">
+            <h3>23 años de experiencia</h3>
+            <p>Llevamos más de dos décadas organizando viajes nacionales e internacionales para familias, parejas y grupos.</p>
+          </article>
+          <article class="valor">
+            <h3>Atención personalizada</h3>
+            <p>Un asesor te ayuda a escoger destino, fechas y número de viajeros, y resuelve tus dudas por WhatsApp.</p>
+          </article>
+          <article class="valor">
+            <h3>Salidas desde Cúcuta</h3>
+            <p>Vuelos directos y con escala desde el aeropuerto Camilo Daza, con horarios claros antes de reservar.</p>
+          </article>
+        </div>
+
+        <ul class="cifras">
+          <li><strong>23</strong><span>años de experiencia</span></li>
+          <li><strong>6</strong><span>destinos disponibles</span></li>
+          <li><strong>2</strong><span>tipos de viaje: nacional e internacional</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="preguntas" id="preguntas" aria-labelledby="titulo-preguntas">
+      <div class="contenedor contenedor--angosto">
+        <div class="seccion__encabezado">
+          <p class="sobretitulo">Ayuda</p>
+          <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="acordeon" id="acordeon">
+          <article class="pregunta">
+            <h3>
+              <button type="button" class="pregunta__boton" aria-expanded="false" aria-controls="resp-1" id="preg-1">
+                ¿Cómo reservo una oferta?
+              </button>
+            </h3>
+            <div class="pregunta__respuesta" id="resp-1" role="region" aria-labelledby="preg-1" hidden>
+              <p>Pulsa «Reservar» en la oferta que te interesa, indica cuántas personas viajan y escríbenos por WhatsApp. Un asesor confirmará disponibilidad y forma de pago.</p>
+            </div>
+          </article>
+
+          <article class="pregunta">
+            <h3>
+              <button type="button" class="pregunta__boton" aria-expanded="false" aria-controls="resp-2" id="preg-2">
+                ¿Desde qué ciudad salen los viajes?
+              </button>
+            </h3>
+            <div class="pregunta__respuesta" id="resp-2" role="region" aria-labelledby="preg-2" hidden>
+              <p>Todas las ofertas publicadas salen desde Cúcuta (CUC). Algunas son vuelos directos y otras tienen escala en Bogotá o Panamá; cada tarjeta lo indica.</p>
+            </div>
+          </article>
+
+          <article class="pregunta">
+            <h3>
+              <button type="button" class="pregunta__boton" aria-expanded="false" aria-controls="resp-3" id="preg-3">
+                ¿El precio publicado es el valor final?
+              </button>
+            </h3>
+            <div class="pregunta__respuesta" id="resp-3" role="region" aria-labelledby="preg-3" hidden>
+              <p>El precio es «desde» y por persona. El total final depende del número de viajeros y de la confirmación del asesor.</p>
+            </div>
+          </article>
+
+          <article class="pregunta">
+            <h3>
+              <button type="button" class="pregunta__boton" aria-expanded="false" aria-controls="resp-4" id="preg-4">
+                ¿Los cupos son reales?
+              </button>
+            </h3>
+            <div class="pregunta__respuesta" id="resp-4" role="region" aria-labelledby="preg-4" hidden>
+              <p>Los cupos mostrados son informativos y los confirma tu asesor al momento de reservar.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
   <footer class="pie">
     <div class="contenedor pie__contenido">
