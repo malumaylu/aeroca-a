@@ -94,33 +94,52 @@
       </div>
     </section>
 
-    <section class="nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
-      <div class="contenedor">
-        <div class="seccion__encabezado">
-          <p class="sobretitulo">Por qué aerOcaña</p>
-          <h2 id="titulo-nosotros">Una agencia que te acompaña en todo el viaje</h2>
+        <!-- ===== CONTACTO ===== -->
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto__contenido">
+        <div class="contacto__info">
+          <p class="sobretitulo sobretitulo--claro">Contacto</p>
+          <h2 id="titulo-contacto">Cuéntanos qué viaje tienes en mente</h2>
+          <p>Completa el formulario y te ayudamos a armar el plan. También puedes escribirnos directamente.</p>
+          <p class="contacto__dato"><strong>WhatsApp:</strong> <a href="https://wa.me/573155593282">315 559 3282</a></p>
+          <p class="contacto__dato"><strong>Ubicación:</strong> Ocaña, Norte de Santander</p>
         </div>
 
-        <div class="valores">
-          <article class="valor">
-            <h3>23 años de experiencia</h3>
-            <p>Llevamos más de dos décadas organizando viajes nacionales e internacionales para familias, parejas y grupos.</p>
-          </article>
-          <article class="valor">
-            <h3>Atención personalizada</h3>
-            <p>Un asesor te ayuda a escoger destino, fechas y número de viajeros, y resuelve tus dudas por WhatsApp.</p>
-          </article>
-          <article class="valor">
-            <h3>Salidas desde Cúcuta</h3>
-            <p>Vuelos directos y con escala desde el aeropuerto Camilo Daza, con horarios claros antes de reservar.</p>
-          </article>
-        </div>
+        <form class="formulario" id="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" aria-describedby="error-nombre">
+            <p class="campo__error" id="error-nombre" role="alert"></p>
+          </div>
 
-        <ul class="cifras">
-          <li><strong>23</strong><span>años de experiencia</span></li>
-          <li><strong>6</strong><span>destinos disponibles</span></li>
-          <li><strong>2</strong><span>tipos de viaje: nacional e internacional</span></li>
-        </ul>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-describedby="error-correo">
+            <p class="campo__error" id="error-correo" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono o WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric" placeholder="3001234567" aria-describedby="error-telefono">
+            <p class="campo__error" id="error-telefono" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="destino">Destino de interés</label>
+            <select id="destino" name="destino" aria-describedby="error-destino"></select>
+            <p class="campo__error" id="error-destino" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Fechas, número de viajeros, dudas…" aria-describedby="error-mensaje"></textarea>
+            <p class="campo__error" id="error-mensaje" role="alert"></p>
+          </div>
+
+          <button type="submit" class="boton boton--primario boton--completo">Validar y preparar mensaje</button>
+
+          <div class="resultado" id="resultado" role="status" aria-live="polite" hidden></div>
+        </form>
       </div>
     </section>
 
@@ -187,5 +206,23 @@
     </div>
   </footer>
 
+  <!-- Diálogo de reserva -->
+  <dialog class="dialogo" id="dialogo-reserva" aria-labelledby="dialogo-titulo">
+    <form method="dialog" class="dialogo__cabecera">
+      <h2 id="dialogo-titulo">Reservar</h2>
+      <button class="dialogo__cerrar" aria-label="Cerrar">✕</button>
+    </form>
+    <div class="dialogo__cuerpo">
+      <p id="dialogo-resumen"></p>
+      <div class="campo">
+        <label for="viajeros">Número de viajeros</label>
+        <input type="number" id="viajeros" min="1" max="10" value="1" inputmode="numeric">
+        <p class="campo__error" id="error-viajeros" role="alert"></p>
+      </div>
+      <p class="dialogo__total">Total estimado: <strong id="dialogo-total"></strong></p>
+      <p class="dialogo__nota">Valor estimado a partir del precio «desde» por persona. Un asesor confirma disponibilidad y precio final.</p>
+      <a class="boton boton--primario boton--completo" id="dialogo-whatsapp" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </dialog>
 </body>
 </html>
