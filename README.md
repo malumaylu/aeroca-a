@@ -67,4 +67,8 @@ python3 -m http.server 8000
 
 ## Declaración de uso de herramientas
 
-Se utilizó Claude (Anthropic), un asistente de inteligencia artificial, como apoyo en la generación inicial del código y la documentación. El equipo es responsable de comprender, revisar y poder explicar el código entregado.
+Se utilizó **Claude (Anthropic)**, un asistente de inteligencia artificial, como apoyo en este proyecto:
+
+- **Lo que hizo Claude:** propuso el borrador inicial del código (HTML, CSS y JavaScript), redactó el informe del SDLC y preparó la guía para dividir el trabajo en commits.
+- **Lo que hizo el equipo:** revisó el código, subió cada commit desde su propia cuenta de GitHub, publicó el sitio en GitHub Pages y realizó las pruebas en otros navegadores y en celular.
+- Todos los integrantes pueden explicar el código y el funcionamiento del sitio.
