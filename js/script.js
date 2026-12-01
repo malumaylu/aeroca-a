@@ -1,9 +1,15 @@
-
+/* =========================================================
+   aerOcaña · Interactividad
+   Funciones: 1) menú móvil, 2) filtro y buscador de ofertas,
+   3) validación del formulario, 4) diálogo de reserva con total,
+   5) preguntas frecuentes desplegables, 6) tema claro/oscuro.
+   ========================================================= */
 
 "use strict";
 
 const WHATSAPP = "573155593282";
 
+/* ---------- Datos de las ofertas (según el diseño de Figma) ---------- */
 const OFERTAS = [
   { id: "cartagena", tipo: "nacional", destino: "Cartagena de Indias", lugar: "Bolívar, Colombia", duracion: "4 días / 3 noches", precio: 1450000,
     salida: "Sáb 19 dic", sale: "06:10", llega: "07:45", regreso: "Mar 22 dic", regresa: "18:30", ruta: "Vuelo directo", cupos: 8 },
@@ -28,12 +34,12 @@ const formatoPesos = { format: (valor) => "$" + formatoNumero.format(valor) };
 
 const ICONO_AVION = '<svg class="oferta__avion" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
 
-
+/* Quita tildes y pasa a minúsculas para comparar textos */
 function normalizar(texto) {
   return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
 
-
+/* ---------- Render de ofertas ---------- */
 function crearTarjeta(oferta) {
   const tarjeta = document.createElement("article");
   tarjeta.className = "oferta";
@@ -69,7 +75,7 @@ function crearTarjeta(oferta) {
   return tarjeta;
 }
 
-
+/* ---------- Función 2: filtro por tipo y buscador ---------- */
 function iniciarOfertas() {
   const lista = document.getElementById("lista-ofertas");
   const buscador = document.getElementById("buscar");
@@ -112,8 +118,6 @@ function iniciarOfertas() {
   buscador.addEventListener("input", pintar);
   pintar();
 }
-
-
 
 /* ---------- Función 1: menú de navegación móvil ---------- */
 function iniciarMenu() {
@@ -256,6 +260,85 @@ function iniciarFormulario() {
   });
 }
 
+/* ---------- Función 4: diálogo de reserva con cálculo del total ---------- */
+function iniciarReserva() {
+  const dialogo = document.getElementById("dialogo-reserva");
+  const lista = document.getElementById("lista-ofertas");
+  const titulo = document.getElementById("dialogo-titulo");
+  const resumen = document.getElementById("dialogo-resumen");
+  const viajeros = document.getElementById("viajeros");
+  const total = document.getElementById("dialogo-total");
+  const error = document.getElementById("error-viajeros");
+  const whatsapp = document.getElementById("dialogo-whatsapp");
+  if (!dialogo || !lista) return;
+
+  let ofertaActual = null;
+  let botonOrigen = null;
+
+  function actualizar() {
+    const cantidad = Number(viajeros.value);
+    const maximo = Math.min(10, ofertaActual.cupos);
+    const valido = Number.isInteger(cantidad) && cantidad >= 1 && cantidad <= maximo;
+
+    if (!valido) {
+      error.textContent = `Indica entre 1 y ${maximo} viajeros.`;
+      total.textContent = "—";
+      whatsapp.setAttribute("aria-disabled", "true");
+      whatsapp.style.pointerEvents = "none";
+      whatsapp.style.opacity = "0.5";
+      return;
+    }
+
+    error.textContent = "";
+    total.textContent = formatoPesos.format(ofertaActual.precio * cantidad);
+    const mensaje = `Hola, quiero reservar ${cantidad} ${cantidad === 1 ? "cupo" : "cupos"} para ${ofertaActual.destino} (salida ${ofertaActual.salida}, desde Cúcuta). Total estimado: ${formatoPesos.format(ofertaActual.precio * cantidad)}.`;
+    whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    whatsapp.removeAttribute("aria-disabled");
+    whatsapp.style.pointerEvents = "";
+    whatsapp.style.opacity = "";
+  }
+
+  /* Delegación de eventos: las tarjetas se vuelven a crear al filtrar */
+  lista.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("[data-reservar]");
+    if (!boton) return;
+    ofertaActual = OFERTAS.find((o) => o.id === boton.dataset.reservar);
+    botonOrigen = boton;
+    titulo.textContent = "Reservar " + ofertaActual.destino;
+    resumen.textContent = `${ofertaActual.duracion} · Salida ${ofertaActual.salida} a las ${ofertaActual.sale} desde Cúcuta · ${formatoPesos.format(ofertaActual.precio)} por persona.`;
+    viajeros.max = Math.min(10, ofertaActual.cupos);
+    viajeros.value = 1;
+    actualizar();
+    dialogo.showModal();
+  });
+
+  viajeros.addEventListener("input", actualizar);
+  dialogo.addEventListener("close", () => botonOrigen && botonOrigen.focus());
+  dialogo.addEventListener("click", (evento) => {
+    if (evento.target === dialogo) dialogo.close();
+  });
+}
+
+/* ---------- Función 5: preguntas frecuentes desplegables ---------- */
+function iniciarPreguntas() {
+  const botones = document.querySelectorAll(".pregunta__boton");
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const abierto = boton.getAttribute("aria-expanded") === "true";
+      /* Solo una respuesta abierta a la vez */
+      botones.forEach((otro) => {
+        otro.setAttribute("aria-expanded", "false");
+        document.getElementById(otro.getAttribute("aria-controls")).hidden = true;
+      });
+      if (!abierto) {
+        boton.setAttribute("aria-expanded", "true");
+        document.getElementById(boton.getAttribute("aria-controls")).hidden = false;
+      }
+    });
+  });
+}
+
 /* ---------- Función 6: tema claro / oscuro ---------- */
 function iniciarTema() {
   const boton = document.getElementById("boton-tema");
@@ -295,6 +378,3 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarPreguntas();
   iniciarTema();
 });
-
-
-

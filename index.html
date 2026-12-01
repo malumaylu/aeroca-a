@@ -48,6 +48,7 @@
 
   <main id="contenido">
 
+    <!-- ===== INICIO ===== -->
     <section class="hero" id="inicio" aria-labelledby="titulo-hero">
       <div class="contenedor hero__contenido">
         <div class="hero__texto">
@@ -66,7 +67,7 @@
       </div>
     </section>
 
-  </main>
+    <!-- ===== OFERTAS ===== -->
     <section class="ofertas" id="ofertas" aria-labelledby="titulo-ofertas">
       <div class="contenedor">
         <div class="seccion__encabezado">
@@ -96,55 +97,38 @@
       </div>
     </section>
 
-        <!-- ===== CONTACTO ===== -->
-    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="contenedor contacto__contenido">
-        <div class="contacto__info">
-          <p class="sobretitulo sobretitulo--claro">Contacto</p>
-          <h2 id="titulo-contacto">Cuéntanos qué viaje tienes en mente</h2>
-          <p>Completa el formulario y te ayudamos a armar el plan. También puedes escribirnos directamente.</p>
-          <p class="contacto__dato"><strong>WhatsApp:</strong> <a href="https://wa.me/573155593282">315 559 3282</a></p>
-          <p class="contacto__dato"><strong>Ubicación:</strong> Ocaña, Norte de Santander</p>
+    <!-- ===== NOSOTROS ===== -->
+    <section class="nosotros" id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <p class="sobretitulo">Por qué aerOcaña</p>
+          <h2 id="titulo-nosotros">Una agencia que te acompaña en todo el viaje</h2>
         </div>
 
-        <form class="formulario" id="formulario" novalidate>
-          <div class="campo">
-            <label for="nombre">Nombre completo</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" aria-describedby="error-nombre">
-            <p class="campo__error" id="error-nombre" role="alert"></p>
-          </div>
+        <div class="valores">
+          <article class="valor">
+            <h3>23 años de experiencia</h3>
+            <p>Llevamos más de dos décadas organizando viajes nacionales e internacionales para familias, parejas y grupos.</p>
+          </article>
+          <article class="valor">
+            <h3>Atención personalizada</h3>
+            <p>Un asesor te ayuda a escoger destino, fechas y número de viajeros, y resuelve tus dudas por WhatsApp.</p>
+          </article>
+          <article class="valor">
+            <h3>Salidas desde Cúcuta</h3>
+            <p>Vuelos directos y con escala desde el aeropuerto Camilo Daza, con horarios claros antes de reservar.</p>
+          </article>
+        </div>
 
-          <div class="campo">
-            <label for="correo">Correo electrónico</label>
-            <input type="email" id="correo" name="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-describedby="error-correo">
-            <p class="campo__error" id="error-correo" role="alert"></p>
-          </div>
-
-          <div class="campo">
-            <label for="telefono">Teléfono o WhatsApp</label>
-            <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric" placeholder="3001234567" aria-describedby="error-telefono">
-            <p class="campo__error" id="error-telefono" role="alert"></p>
-          </div>
-
-          <div class="campo">
-            <label for="destino">Destino de interés</label>
-            <select id="destino" name="destino" aria-describedby="error-destino"></select>
-            <p class="campo__error" id="error-destino" role="alert"></p>
-          </div>
-
-          <div class="campo">
-            <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Fechas, número de viajeros, dudas…" aria-describedby="error-mensaje"></textarea>
-            <p class="campo__error" id="error-mensaje" role="alert"></p>
-          </div>
-
-          <button type="submit" class="boton boton--primario boton--completo">Validar y preparar mensaje</button>
-
-          <div class="resultado" id="resultado" role="status" aria-live="polite" hidden></div>
-        </form>
+        <ul class="cifras">
+          <li><strong>23</strong><span>años de experiencia</span></li>
+          <li><strong>6</strong><span>destinos disponibles</span></li>
+          <li><strong>2</strong><span>tipos de viaje: nacional e internacional</span></li>
+        </ul>
       </div>
     </section>
 
+    <!-- ===== PREGUNTAS FRECUENTES ===== -->
     <section class="preguntas" id="preguntas" aria-labelledby="titulo-preguntas">
       <div class="contenedor contenedor--angosto">
         <div class="seccion__encabezado">
@@ -199,6 +183,56 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto__contenido">
+        <div class="contacto__info">
+          <p class="sobretitulo sobretitulo--claro">Contacto</p>
+          <h2 id="titulo-contacto">Cuéntanos qué viaje tienes en mente</h2>
+          <p>Completa el formulario y te ayudamos a armar el plan. También puedes escribirnos directamente.</p>
+          <p class="contacto__dato"><strong>WhatsApp:</strong> <a href="https://wa.me/573155593282">315 559 3282</a></p>
+          <p class="contacto__dato"><strong>Ubicación:</strong> Ocaña, Norte de Santander</p>
+        </div>
+
+        <form class="formulario" id="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" aria-describedby="error-nombre">
+            <p class="campo__error" id="error-nombre" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-describedby="error-correo">
+            <p class="campo__error" id="error-correo" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono o WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric" placeholder="3001234567" aria-describedby="error-telefono">
+            <p class="campo__error" id="error-telefono" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="destino">Destino de interés</label>
+            <select id="destino" name="destino" aria-describedby="error-destino"></select>
+            <p class="campo__error" id="error-destino" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Fechas, número de viajeros, dudas…" aria-describedby="error-mensaje"></textarea>
+            <p class="campo__error" id="error-mensaje" role="alert"></p>
+          </div>
+
+          <button type="submit" class="boton boton--primario boton--completo">Validar y preparar mensaje</button>
+
+          <div class="resultado" id="resultado" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="pie">
     <div class="contenedor pie__contenido">
