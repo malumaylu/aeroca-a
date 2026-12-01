@@ -17,7 +17,7 @@ Presentar la marca aerOcaña, comunicar su propuesta de valor (experiencia, aten
 
 ## Enlaces
 
-- Sitio publicado: _pendiente (URL de GitHub Pages)_
+- Sitio publicado: https://malumaylu.github.io/aeroca-a/
 - Informe técnico del SDLC: [docs/Informe_SDLC_aerOcana.pdf](docs/Informe_SDLC_aerOcana.pdf)
 - Diseño en Figma: "App aerOcaña" (pantallas móvil y portátil)
 
