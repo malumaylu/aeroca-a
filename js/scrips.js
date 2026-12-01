@@ -256,11 +256,45 @@ function iniciarFormulario() {
   });
 }
 
+/* ---------- Función 6: tema claro / oscuro ---------- */
+function iniciarTema() {
+  const boton = document.getElementById("boton-tema");
+  const icono = document.getElementById("icono-tema");
+  const texto = document.getElementById("texto-tema");
+  if (!boton) return;
+
+  function aplicar(tema) {
+    if (tema === "oscuro") {
+      document.documentElement.setAttribute("data-theme", "oscuro");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    const oscuro = tema === "oscuro";
+    boton.setAttribute("aria-pressed", String(oscuro));
+    icono.textContent = oscuro ? "☀️" : "🌙";
+    texto.textContent = oscuro ? "Modo claro" : "Modo oscuro";
+    try { localStorage.setItem("aerocana-tema", tema); } catch (e) { /* almacenamiento no disponible */ }
+  }
+
+  let guardado = null;
+  try { guardado = localStorage.getItem("aerocana-tema"); } catch (e) { /* ignorar */ }
+  if (guardado === null && window.matchMedia("(prefers-color-scheme: dark)").matches) guardado = "oscuro";
+  aplicar(guardado === "oscuro" ? "oscuro" : "claro");
+
+  boton.addEventListener("click", () => {
+    aplicar(document.documentElement.hasAttribute("data-theme") ? "claro" : "oscuro");
+  });
+}
+
 /* ---------- Arranque ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
   iniciarOfertas();
   iniciarFormulario();
+  iniciarReserva();
+  iniciarPreguntas();
+  iniciarTema();
 });
+
 
 
