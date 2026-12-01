@@ -315,13 +315,35 @@ function iniciarReserva() {
   });
 }
 
+/* ---------- Función 5: preguntas frecuentes desplegables ---------- */
+function iniciarPreguntas() {
+  const botones = document.querySelectorAll(".pregunta__boton");
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const abierto = boton.getAttribute("aria-expanded") === "true";
+      /* Solo una respuesta abierta a la vez */
+      botones.forEach((otro) => {
+        otro.setAttribute("aria-expanded", "false");
+        document.getElementById(otro.getAttribute("aria-controls")).hidden = true;
+      });
+      if (!abierto) {
+        boton.setAttribute("aria-expanded", "true");
+        document.getElementById(boton.getAttribute("aria-controls")).hidden = false;
+      }
+    });
+  });
+}
+
 /* ---------- Arranque ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
   iniciarOfertas();
   iniciarFormulario();
   iniciarReserva();
+  iniciarPreguntas();
 });
+
 
 
 
